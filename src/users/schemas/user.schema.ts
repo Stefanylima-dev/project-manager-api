@@ -11,8 +11,9 @@ export class User {
   @Prop({ required: true, unique: true, lowercase: true, trim: true })
   email!: string;
 
-  @Prop({ trim: true })
-  avatarUrl?: string;
+  @Prop({ type: String, trim: true, default: null })
+  avatarUrl?: string | null;
+
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
